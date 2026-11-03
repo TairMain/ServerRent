@@ -1,0 +1,206 @@
+/* Собственные стили ServerRent поверх Bootstrap */
+:root {
+    --server-bg: #111111;
+    --server-panel: #1b1b1b;
+    --server-card: #202020;
+    --server-border: #3b3b3b;
+    --server-text: #f1f1f1;
+    --server-muted: #aaaaaa;
+}
+
+body {
+    background: var(--server-bg);
+    color: var(--server-text);
+}
+
+.site-navbar {
+    background: #191919;
+    border-bottom: 1px solid var(--server-border);
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+.nav-link {
+    color: #c9c9c9;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff !important;
+}
+
+.hero-panel {
+    background: #1c1c1c;
+    border: 1px solid #353535;
+}
+
+.eyebrow {
+    color: #b6b6b6;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.section-title {
+    font-weight: 700;
+}
+
+.text-secondary {
+    color: #b5b5b5 !important;
+}
+
+.hero-server {
+    max-height: 275px;
+}
+
+.server-card,
+.product-detail-card,
+.form-card,
+.info-card {
+    background: var(--server-panel);
+    color: var(--server-text);
+    border: 1px solid var(--server-border);
+}
+
+.server-card-image {
+    height: 170px;
+    object-fit: contain;
+    background: #151515;
+    border-bottom: 1px solid var(--server-border);
+}
+
+.card-title {
+    color: #ffffff;
+}
+
+.spec-list {
+    color: var(--server-muted);
+    font-size: 0.9rem;
+    padding-left: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.spec-list li {
+    margin-bottom: 0.25rem;
+}
+
+.price {
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-bottom: 0;
+}
+
+.price small {
+    color: var(--server-muted);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.btn-light {
+    color: #111111;
+    background: #eeeeee;
+    border-color: #eeeeee;
+}
+
+.btn-light:hover {
+    color: #ffffff;
+    background: #444444;
+    border-color: #666666;
+}
+
+.btn-outline-light:hover {
+    color: #111111;
+}
+
+.product-detail-image {
+    max-height: 320px;
+    object-fit: contain;
+    background: #151515;
+    border-radius: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    color: #eeeeee;
+    background-color: #151515;
+    border-color: #4a4a4a;
+}
+
+.form-control::placeholder {
+    color: #888888;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: #ffffff;
+    background-color: #171717;
+    border-color: #aaaaaa;
+    box-shadow: 0 0 0 0.2rem rgba(220, 220, 220, 0.12);
+}
+
+.form-select option {
+    color: #eeeeee;
+    background: #151515;
+}
+
+.form-label {
+    color: #e2e2e2;
+}
+
+.site-footer {
+    background: #191919;
+    border-top: 1px solid var(--server-border);
+    color: #bcbcbc;
+}
+
+.site-footer a,
+main a:not(.btn) {
+    color: #e0e0e0;
+}
+
+.site-footer a:hover,
+main a:not(.btn):hover {
+    color: #ffffff;
+}
+
+@media (max-width: 575.98px) {
+    .hero-panel {
+        padding: 1.25rem !important;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* Оформление модального окна быстрой заявки */
+.order-modal {
+    color: var(--server-text);
+    background: var(--server-panel);
+    border: 1px solid var(--server-border);
+}
+
+.order-modal .modal-header,
+.order-modal .modal-footer {
+    border-color: var(--server-border);
+}
+
+.order-modal .btn-close {
+    filter: invert(1);
+}
+
+.order-modal .alert-dark {
+    color: #e5e5e5;
+    background: #151515;
+}
+
+@media (max-width: 575.98px) {
+    .server-card .card-body > .d-flex.gap-2 {
+        flex-wrap: wrap;
+    }
+}
