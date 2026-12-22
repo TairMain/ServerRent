@@ -1,0 +1,57 @@
+/* Mobile First: сначала мобильный экран, затем более широкие. */
+.container { width: 92%; }
+.header-content { flex-wrap: wrap; gap: 12px; }
+.brand { flex: 1; min-width: 0; }
+.logo { font-size: 26px; }
+#main-nav { width: 100%; flex-direction: column; gap: 4px; }
+#main-nav a { padding: 10px 8px; }
+.js #main-nav { display: none; }
+.js #main-nav.open { display: flex; }
+.menu-toggle { display: none; }
+.js .menu-toggle { display: inline-block; }
+section, .page-intro, .hero { padding: 16px; }
+.hero { display: grid; gap: 20px; align-items: center; }
+.hero h1 { font-size: 26px; }
+.features, .tariff-list, .catalog-layout, .detail-card, .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+.detail-card img { width: 100%; max-width: 360px; }
+.tariff { min-width: 0; padding: 14px; }
+.tariff-footer .button { text-align: center; }
+.form-grid button { width: 100%; }
+.product-table th, .product-table td { font-size: 14px; padding: 8px; }
+
+/* Планшет и крупный телефон: две карточки в строке. */
+@media (min-width: 600px) {
+    .tariff-list, .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    section, .page-intro, .hero { padding: 24px; }
+}
+
+/* Планшет от 768px: hero, карточка услуги и форма в две колонки. */
+@media (min-width: 768px) {
+    .hero { grid-template-columns: 1.15fr 1fr; }
+    .hero h1 { font-size: 32px; }
+    .detail-card { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid button { width: auto; justify-self: start; }
+}
+
+/* Компьютер: навигация справа, фильтр сбоку. */
+@media (min-width: 1024px) {
+    .container { width: 90%; }
+    .header-content { flex-wrap: nowrap; gap: 24px; }
+    .brand { flex: 0 0 auto; }
+    .js .menu-toggle { display: none; }
+    .js #main-nav, .js #main-nav.open, #main-nav {
+        display: flex; width: auto; flex-direction: row; gap: 12px;
+    }
+    .tariff-list, .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .catalog-layout { grid-template-columns: 200px minmax(0, 1fr); align-items: start; }
+    .catalog-layout .tariff-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { padding: 34px; }
+}
+
+@media (min-width: 1200px) {
+    .catalog-layout .tariff-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product-table th, .product-table td { font-size: 16px; }
+}
