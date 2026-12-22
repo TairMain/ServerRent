@@ -352,3 +352,34 @@ input, textarea, select, button, .button { min-height: 44px; }
 .product-table th, .product-table td { border: 1px solid #555; padding: 10px; text-align: left; vertical-align: top; }
 .product-table th { background: #181818; }
 .product-table th { width: 42%; }
+
+/* Интерактивные элементы КР №4 */
+.secondary-button {
+    background: #333;
+    color: #eee;
+    border-color: #888;
+}
+.secondary-button:disabled { opacity: .5; cursor: default; }
+.tariff .details-link { align-self: flex-start; margin-top: auto; }
+.tariff-footer { margin-top: 0; }
+.tariff-footer .secondary-button { margin-top: 0; }
+.empty-state, .order-summary {
+    background: #202020;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 18px;
+}
+.cart-row {
+    display: grid;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid #555;
+    padding: 16px 0;
+}
+.cart-image { width: 140px; border-radius: 5px; }
+.cart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.cart-controls button { margin: 0; }
+.promo-form { max-width: 330px; }
+.field-error { color: #ffb0b0; font-size: 14px; margin: 5px 0 0; }
+.invalid { border-color: #ff9595; }
+.success-message { background: #20372a; color: #c4f5d2; padding: 12px; border-radius: 5px; }

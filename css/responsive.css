@@ -55,3 +55,11 @@ section, .page-intro, .hero { padding: 16px; }
     .catalog-layout .tariff-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .product-table th, .product-table td { font-size: 16px; }
 }
+
+/* Корзина и более длинная навигация */
+@media (min-width: 768px) {
+    .cart-row { grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.5fr) auto; }
+}
+@media (min-width: 1024px) {
+    #main-nav { flex-wrap: wrap; gap: 4px; }
+}
