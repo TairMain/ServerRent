@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — ServerRent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">К основному содержимому</a>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <a class="logo" href="index.html">ServerRent</a>
+                <p class="tagline">Аренда серверов для сайтов и проектов</p>
+            </div>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
+            <nav id="main-nav" aria-label="Основная навигация">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Тарифы</a>
+                <a href="product.html">Об услуге</a>
+                <a href="order.html">Заявка</a>
+                <a class="active" aria-current="page" href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+        <section class="page-intro">
+            <h1>Корзина</h1>
+            <p>Выбранные серверы и стоимость аренды за месяц.</p>
+        </section>
+        <section>
+            <h2>Ваш заказ</h2>
+            <div id="cart-list"></div>
+            <div id="cart-empty" class="empty-state" hidden>
+                <p>Корзина пока пуста.</p>
+                <a class="button" href="catalog.html">Перейти к тарифам</a>
+            </div>
+            <div id="cart-summary" hidden>
+                <form id="promo-form" class="promo-form">
+                    <label for="promo">Промокод</label>
+                    <input id="promo" placeholder="SERVER10">
+                    <button type="submit">Применить</button>
+                    <p id="promo-message" role="status"></p>
+                </form>
+                <p id="cart-subtotal"></p>
+                <p id="cart-discount"></p>
+                <p class="price" id="cart-total"></p>
+                <a class="button" href="order.html?cart=1">Оформить заявку</a>
+                <button type="button" class="secondary-button" id="clear-cart">Очистить корзину</button>
+            </div>
+            <p id="cart-status" class="note" role="status"></p>
+        </section>
+    </main>
+
+    <footer><div class="container"><p>&copy; 2026 ServerRent. Учебный проект.</p></div></footer>
+</body>
+</html>

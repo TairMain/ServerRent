@@ -6,6 +6,10 @@
     <title>Об услуге — ServerRent</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +26,7 @@
                 <a href="catalog.html">Тарифы</a>
                 <a class="active" aria-current="page" href="product.html">Об услуге</a>
                 <a href="order.html">Заявка</a>
+                <a href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
         </div>
@@ -33,123 +38,8 @@
             <p>Аренда сервера позволяет хранить файлы сайта и запускать приложения на удалённом компьютере. Тариф выбирают в зависимости от нагрузки и размера проекта.</p>
         </section>
 
-        <section id="basic" class="detail-card">
-            <img src="images/server-basic-640.webp" alt="Иллюстрация тарифа Базовый" srcset="images/server-basic-320.webp 320w, images/server-basic-640.webp 640w, images/server-basic-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Базовый</h2>
-                <p class="price">199 ₽/мес.</p>
-                <p>Подходит для простого сайта, учебной работы или небольшого тестового проекта.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>1 ядро AMD Ryzen, до 4,3 ГГц</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>1 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>10 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>3 базы MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=basic">Оформить заявку</a>
-            </div>
-        </section>
-
-        <section id="optimal" class="detail-card">
-            <img src="images/server-optimal-640.webp" alt="Иллюстрация тарифа Оптимальный" srcset="images/server-optimal-320.webp 320w, images/server-optimal-640.webp 640w, images/server-optimal-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Оптимальный</h2>
-                <p class="price">399 ₽/мес.</p>
-                <p>Больше ресурсов для сайта с дополнительными страницами, файлами или базами данных.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>2 виртуальных ядра AMD Ryzen</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>4 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>30 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>5 баз MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=optimal">Оформить заявку</a>
-            </div>
-        </section>
-
-        <section id="boost" class="detail-card">
-            <img src="images/server-boost-640.webp" alt="Иллюстрация тарифа Буст" srcset="images/server-boost-320.webp 320w, images/server-boost-640.webp 640w, images/server-boost-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Буст</h2>
-                <p class="price">799 ₽/мес.</p>
-                <p>Для проектов, которым нужно больше памяти и дискового пространства.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>4 виртуальных ядра AMD Ryzen</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>8 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>60 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>10 баз MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=boost">Оформить заявку</a>
-            </div>
-        </section>
-
-
-
-        <section id="professional" class="detail-card">
-            <img src="images/server-professional-640.webp" alt="Иллюстрация тарифа Профессиональный" srcset="images/server-professional-320.webp 320w, images/server-professional-640.webp 640w, images/server-professional-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Профессиональный</h2>
-                <p class="price">1 199 ₽/мес.</p>
-                <p>Для крупных сайтов и сервисов с заметной нагрузкой.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>6 виртуальных ядер AMD Ryzen</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>12 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>100 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>15 баз MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=professional">Оформить заявку</a>
-            </div>
-        </section>
-
-        <section id="premium" class="detail-card">
-            <img src="images/server-premium-640.webp" alt="Иллюстрация тарифа Премиум" srcset="images/server-premium-320.webp 320w, images/server-premium-640.webp 640w, images/server-premium-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Премиум</h2>
-                <p class="price">1 699 ₽/мес.</p>
-                <p>Для нескольких крупных проектов с большим количеством данных.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>8 виртуальных ядер AMD Ryzen</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>16 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>160 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>20 баз MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=premium">Оформить заявку</a>
-            </div>
-        </section>
-
-        <section id="ultra" class="detail-card">
-            <img src="images/server-ultra-640.webp" alt="Иллюстрация тарифа Ультра" srcset="images/server-ultra-320.webp 320w, images/server-ultra-640.webp 640w, images/server-ultra-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-            <div>
-                <h2>Ультра</h2>
-                <p class="price">2 799 ₽/мес.</p>
-                <p>Максимальный тариф для ресурсоёмких приложений и больших проектов.</p>
-                <div class="table-wrapper">
-                    <table class="product-table">
-                        <caption>Характеристики сервера</caption>
-                        <tr><th scope="row">Процессор</th><td>12 виртуальных ядер AMD Ryzen</td></tr>
-                        <tr><th scope="row">Оперативная память</th><td>32 ГБ оперативной памяти DDR4/DDR5</td></tr>
-                        <tr><th scope="row">Накопитель</th><td>250 ГБ NVMe SSD</td></tr>
-                        <tr><th scope="row">Базы данных</th><td>30 баз MySQL с phpMyAdmin</td></tr>
-                    </table>
-                </div>
-                <a class="button" href="order.html?tariff=ultra">Оформить заявку</a>
-            </div>
-        </section>
-
-        <p class="note">Сайт является учебным макетом. Указанные характеристики и цены не являются реальным коммерческим предложением.</p>
+        <div id="product-list"></div>
+        <p id="product-status" class="note" role="status"></p>
     </main>
 
     <footer><div class="container"><p>&copy; 2026 ServerRent. Учебный проект.</p></div></footer>

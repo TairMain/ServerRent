@@ -6,6 +6,10 @@
     <title>Заявка — ServerRent</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +26,7 @@
                 <a href="catalog.html">Тарифы</a>
                 <a href="product.html">Об услуге</a>
                 <a class="active" aria-current="page" href="order.html">Заявка</a>
+                <a href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
         </div>
@@ -34,36 +39,34 @@
         </section>
 
         <section>
-            <form id="order-form" class="form-grid">
+            <form id="order-form" class="form-grid" novalidate>
                 <div class="field">
-                <label for="name">Ваше имя:</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="Введите имя" required>
+                    <label for="name">Ваше имя</label>
+                    <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                    <p id="name-error" class="field-error"></p>
                 </div>
-
                 <div class="field">
-                <label for="contact">Email или Telegram:</label>
-                <input id="contact" name="contact" type="text" placeholder="Как с вами связаться" required>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <p id="email-error" class="field-error"></p>
                 </div>
-
                 <div class="field">
-                <label for="tariff">Тариф:</label>
-                <select id="tariff" name="tariff" required>
-                    <option value="basic">Базовый — 199 ₽/мес.</option>
-                    <option value="optimal">Оптимальный — 399 ₽/мес.</option>
-                    <option value="boost">Буст — 799 ₽/мес.</option>
-                    <option value="professional">Профессиональный — 1 199 ₽/мес.</option>
-                    <option value="premium">Премиум — 1 699 ₽/мес.</option>
-                    <option value="ultra">Ультра — 2 799 ₽/мес.</option>
-                </select>
+                    <label for="phone">Телефон</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 (999) 123-45-67" aria-describedby="phone-error">
+                    <p id="phone-error" class="field-error"></p>
                 </div>
-
+                <div class="field" id="tariff-field">
+                    <label for="tariff">Тариф</label>
+                    <select id="tariff" name="tariff" required aria-describedby="tariff-error"></select>
+                    <p id="tariff-error" class="field-error"></p>
+                </div>
+                <div class="full-width order-summary" id="order-summary" hidden></div>
                 <div class="field full-width">
-                <label for="comment">Комментарий:</label>
-                <textarea id="comment" name="comment" placeholder="Для чего нужен сервер (необязательно)"></textarea>
+                    <label for="comment">Комментарий (необязательно)</label>
+                    <textarea id="comment" name="comment"></textarea>
                 </div>
-
                 <button class="full-width" type="submit">Отправить заявку</button>
-                <p id="form-message" class="note full-width" aria-live="polite"></p>
+                <p id="form-message" class="note full-width" role="status"></p>
             </form>
         </section>
     </main>

@@ -6,6 +6,10 @@
     <title>Тарифы — ServerRent</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +26,7 @@
                 <a class="active" aria-current="page" href="catalog.html">Тарифы</a>
                 <a href="product.html">Об услуге</a>
                 <a href="order.html">Заявка</a>
+                <a href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
         </div>
@@ -38,120 +43,43 @@
             <div class="catalog-layout">
                 <aside class="filter">
                     <h3>Фильтр тарифов</h3>
+                    <label for="search">Поиск по названию</label>
+                    <input type="search" id="search" placeholder="Например, Буст">
+                    <label for="category">Категория</label>
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="start">Начальные</option>
+                        <option value="business">Для бизнеса</option>
+                        <option value="power">Мощные</option>
+                    </select>
                     <label for="ram-filter">Оперативная память</label>
                     <select id="ram-filter">
                         <option value="0">Любой объём</option>
                         <option value="4">От 4 ГБ</option>
                         <option value="8">От 8 ГБ</option>
                         <option value="16">От 16 ГБ</option>
+                        <option value="32">От 32 ГБ</option>
                     </select>
-                    <p id="filter-count" role="status">Найдено тарифов: 6</p>
+                    <label for="sort">Сортировка</label>
+                    <select id="sort">
+                        <option value="default">По умолчанию</option>
+                        <option value="asc">Сначала дешевле</option>
+                        <option value="desc">Сначала дороже</option>
+                        <option value="title">По названию</option>
+                    </select>
+                    <button id="reset-filters" type="button">Сбросить фильтры</button>
+                    <p id="filter-count" role="status"></p>
                 </aside>
-            <div class="tariff-list">
-                <article class="tariff" data-ram="1">
-                    <img class="tariff-image" src="images/server-basic-640.webp" alt="Компактный базовый сервер" srcset="images/server-basic-320.webp 320w, images/server-basic-640.webp 640w, images/server-basic-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Базовый</h3>
-                    <p class="tariff-description">Подходит для небольшого сайта, учебной работы или первого проекта.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 1 ядро AMD Ryzen, до 4,3 ГГц</li>
-                        <li>ОЗУ: 1 ГБ DDR4/DDR5</li>
-                        <li>Диск: 10 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 3 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">199 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#basic">Подробнее</a>
-                        <a class="button" href="order.html?tariff=basic">Выбрать</a>
+                <div>
+                    <p id="catalog-status" class="note" role="status"></p>
+                    <div class="tariff-list" id="catalog-list"></div>
+                    <div class="empty-state" id="catalog-empty" hidden>
+                        <h3>Тарифы не найдены</h3>
+                        <p>Попробуйте изменить запрос или сбросить фильтры.</p>
+                        <button id="empty-reset" type="button">Показать все тарифы</button>
                     </div>
-                </article>
-
-                <article class="tariff" data-ram="4">
-                    <img class="tariff-image" src="images/server-optimal-640.webp" alt="Два блока оптимального сервера" srcset="images/server-optimal-320.webp 320w, images/server-optimal-640.webp 640w, images/server-optimal-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Оптимальный</h3>
-                    <p class="tariff-description">Хороший выбор для нескольких сайтов и проектов со средней нагрузкой.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 2 виртуальных ядра AMD Ryzen</li>
-                        <li>ОЗУ: 4 ГБ DDR4/DDR5</li>
-                        <li>Диск: 30 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 5 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">399 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#optimal">Подробнее</a>
-                        <a class="button" href="order.html?tariff=optimal">Выбрать</a>
-                    </div>
-                </article>
-
-                <article class="tariff" data-ram="8">
-                    <img class="tariff-image" src="images/server-boost-640.webp" alt="Стойка из трёх серверов Буст" srcset="images/server-boost-320.webp 320w, images/server-boost-640.webp 640w, images/server-boost-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Буст</h3>
-                    <p class="tariff-description">Для более требовательных проектов, которым нужны дополнительные ресурсы.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 4 виртуальных ядра AMD Ryzen</li>
-                        <li>ОЗУ: 8 ГБ DDR4/DDR5</li>
-                        <li>Диск: 60 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 10 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">799 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#boost">Подробнее</a>
-                        <a class="button" href="order.html?tariff=boost">Выбрать</a>
-                    </div>
-                </article>
-
-                <article class="tariff" data-ram="12">
-                    <img class="tariff-image" src="images/server-professional-640.webp" alt="Иллюстрация тарифа Профессиональный" srcset="images/server-professional-320.webp 320w, images/server-professional-640.webp 640w, images/server-professional-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Профессиональный</h3>
-                    <p class="tariff-description">Для крупных сайтов, рабочих сервисов и проектов с заметной нагрузкой.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 6 виртуальных ядер AMD Ryzen</li>
-                        <li>ОЗУ: 12 ГБ DDR4/DDR5</li>
-                        <li>Диск: 100 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 15 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">1 199 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#professional">Подробнее</a>
-                        <a class="button" href="order.html?tariff=professional">Выбрать</a>
-                    </div>
-                </article>
-
-                <article class="tariff" data-ram="16">
-                    <img class="tariff-image" src="images/server-premium-640.webp" alt="Иллюстрация тарифа Премиум" srcset="images/server-premium-320.webp 320w, images/server-premium-640.webp 640w, images/server-premium-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Премиум</h3>
-                    <p class="tariff-description">Для нескольких крупных проектов, которым нужны большой объём памяти и места на диске.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 8 виртуальных ядер AMD Ryzen</li>
-                        <li>ОЗУ: 16 ГБ DDR4/DDR5</li>
-                        <li>Диск: 160 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 20 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">1 699 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#premium">Подробнее</a>
-                        <a class="button" href="order.html?tariff=premium">Выбрать</a>
-                    </div>
-                </article>
-
-                <article class="tariff" data-ram="32">
-                    <img class="tariff-image" src="images/server-ultra-640.webp" alt="Иллюстрация тарифа Ультра" srcset="images/server-ultra-320.webp 320w, images/server-ultra-640.webp 640w, images/server-ultra-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Ультра</h3>
-                    <p class="tariff-description">Максимальный тариф для ресурсоёмких приложений и больших проектов.</p>
-                    <ul class="tariff-specs">
-                        <li>Процессор: 12 виртуальных ядер AMD Ryzen</li>
-                        <li>ОЗУ: 32 ГБ DDR4/DDR5</li>
-                        <li>Диск: 250 ГБ NVMe SSD</li>
-                        <li>Базы MySQL: 30 шт. (phpMyAdmin)</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">2 799 ₽<span>/мес.</span></p>
-                        <a class="details-link" href="product.html#ultra">Подробнее</a>
-                        <a class="button" href="order.html?tariff=ultra">Выбрать</a>
-                    </div>
-                </article>
+                </div>
             </div>
-            </div>
-            <p class="note">Цены и характеристики приведены для примера в рамках учебного проекта.</p>
         </section>
     </main>
 

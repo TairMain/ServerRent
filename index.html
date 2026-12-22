@@ -6,6 +6,10 @@
     <title>ServerRent — аренда серверов</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,6 +26,7 @@
                 <a href="catalog.html">Тарифы</a>
                 <a href="product.html">Об услуге</a>
                 <a href="order.html">Заявка</a>
+                <a href="cart.html">Корзина (<span class="cart-count">0</span>)</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
         </div>
@@ -58,50 +63,8 @@
         <section>
             <h2>Выбор клиентов</h2>
             <p>Характеристики увеличиваются от простого тарифа к более мощному.</p>
-            <div class="tariff-list">
-                <article class="tariff">
-                    <img class="tariff-image" src="images/server-basic-640.webp" alt="Иллюстрация базового сервера" srcset="images/server-basic-320.webp 320w, images/server-basic-640.webp 640w, images/server-basic-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Базовый</h3>
-                    <p class="tariff-description">Для небольших сайтов и учебных проектов.</p>
-                    <ul class="tariff-specs">
-                        <li>1 ядро AMD Ryzen</li>
-                        <li>1 ГБ ОЗУ</li>
-                        <li>10 ГБ NVMe SSD</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">199 ₽<span>/мес.</span></p>
-                        <a class="button" href="order.html?tariff=basic">Выбрать</a>
-                    </div>
-                </article>
-                <article class="tariff">
-                    <img class="tariff-image" src="images/server-optimal-640.webp" alt="Иллюстрация оптимального сервера" srcset="images/server-optimal-320.webp 320w, images/server-optimal-640.webp 640w, images/server-optimal-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Оптимальный</h3>
-                    <p class="tariff-description">Больше памяти и места для сайтов со средней нагрузкой.</p>
-                    <ul class="tariff-specs">
-                        <li>2 виртуальных ядра</li>
-                        <li>4 ГБ ОЗУ</li>
-                        <li>30 ГБ NVMe SSD</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">399 ₽<span>/мес.</span></p>
-                        <a class="button" href="order.html?tariff=optimal">Выбрать</a>
-                    </div>
-                </article>
-                <article class="tariff">
-                    <img class="tariff-image" src="images/server-boost-640.webp" alt="Иллюстрация мощного сервера Буст" srcset="images/server-boost-320.webp 320w, images/server-boost-640.webp 640w, images/server-boost-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
-                    <h3 class="tariff-title">Буст</h3>
-                    <p class="tariff-description">Для проектов с повышенными требованиями к ресурсам.</p>
-                    <ul class="tariff-specs">
-                        <li>4 виртуальных ядра</li>
-                        <li>8 ГБ ОЗУ</li>
-                        <li>60 ГБ NVMe SSD</li>
-                    </ul>
-                    <div class="tariff-footer">
-                        <p class="price">799 ₽<span>/мес.</span></p>
-                        <a class="button" href="order.html?tariff=boost">Выбрать</a>
-                    </div>
-                </article>
-            </div>
+            <div class="tariff-list" id="popular-list"></div>
+            <p class="note" id="popular-status" role="status"></p>
             <p class="note">Цены и характеристики приведены для примера в рамках учебного проекта.</p>
         </section>
     </main>
