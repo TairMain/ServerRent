@@ -2,85 +2,156 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Тариф — ServerRent</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/custom.css">
-    <script src="js/server-rent.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Об услуге — ServerRent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark site-navbar"><div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">ServerRent</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse" id="mainMenu"><ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li><li class="nav-item"><a class="nav-link" href="catalog.html">Тарифы</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="product.html?tariff=optimal">О тарифе</a></li><li class="nav-item"><a class="nav-link" href="order.html">Заявка</a></li>
-            </ul></div>
-        </div></nav>
+    <a class="skip-link" href="#main">К основному содержимому</a>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <a class="logo" href="index.html">ServerRent</a>
+                <p class="tagline">Аренда серверов для сайтов и проектов</p>
+            </div>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
+            <nav id="main-nav" aria-label="Основная навигация">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Тарифы</a>
+                <a class="active" aria-current="page" href="product.html">Об услуге</a>
+                <a href="order.html">Заявка</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
     </header>
-    <main class="container py-5">
-        <p class="eyebrow mb-1">ПОДРОБНО О ТАРИФЕ</p>
-        <h1 class="section-title mb-4" id="product-title">Оптимальный</h1>
-        <section class="card product-detail-card">
-            <div class="row g-0 align-items-center">
-                <div class="col-lg-5 p-3 p-lg-4"><img id="product-image" class="img-fluid w-100 product-detail-image" src="images/server-optimal.svg" alt="Серверный тариф"></div>
-                <div class="col-lg-7"><div class="card-body p-3 p-lg-4">
-                    <p class="text-secondary" id="product-description">Подходит для нескольких сайтов и проектов со средней нагрузкой.</p>
-                    <h2 class="h5 mt-4">Характеристики</h2>
-                    <ul class="spec-list" id="product-specs"><li>2 виртуальных ядра AMD Ryzen</li><li>4 ГБ ОЗУ DDR4/DDR5</li><li>30 ГБ NVMe SSD</li><li>5 баз MySQL с phpMyAdmin</li></ul>
-                    <p class="price my-4" id="product-price">399 ₽ <small>/мес.</small></p>
-                    <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-light" id="order-link" data-bs-toggle="modal" data-bs-target="#orderModal" data-tariff="optimal">Выбрать тариф</button><a class="btn btn-outline-light" href="catalog.html">Назад к тарифам</a></div>
-                </div></div>
+
+    <main class="container" id="main" tabindex="-1">
+        <section class="page-intro">
+            <h1>Об услуге аренды сервера</h1>
+            <p>Аренда сервера позволяет хранить файлы сайта и запускать приложения на удалённом компьютере. Тариф выбирают в зависимости от нагрузки и размера проекта.</p>
+        </section>
+
+        <section id="basic" class="detail-card">
+            <img src="images/server-basic-640.webp" alt="Иллюстрация тарифа Базовый" srcset="images/server-basic-320.webp 320w, images/server-basic-640.webp 640w, images/server-basic-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Базовый</h2>
+                <p class="price">199 ₽/мес.</p>
+                <p>Подходит для простого сайта, учебной работы или небольшого тестового проекта.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>1 ядро AMD Ryzen, до 4,3 ГГц</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>1 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>10 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>3 базы MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=basic">Оформить заявку</a>
             </div>
         </section>
-    </main>
-    <!-- Быстрая заявка: открывается после нажатия кнопки «Выбрать тариф» -->
-    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content order-modal">
-                <div class="modal-header">
-                    <div>
-                        <p class="eyebrow mb-1">SERVERRENT</p>
-                        <h2 class="modal-title h4" id="orderModalLabel">Заявка на аренду сервера</h2>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="text-secondary">Заполни контакты — выбранный тариф уже указан в форме.</p>
-                    <form id="quick-order-form">
-                        <div class="mb-3">
-                            <label for="quick-customer-name" class="form-label">Имя</label>
-                            <input type="text" class="form-control" id="quick-customer-name" name="name" placeholder="Как к вам обращаться" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quick-customer-contact" class="form-label">Email или Telegram</label>
-                            <input type="text" class="form-control" id="quick-customer-contact" name="contact" placeholder="Контакт для связи" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quick-tariff" class="form-label">Тариф</label>
-                            <select class="form-select" id="quick-tariff" name="tariff" required>
-                                <option value="basic">Базовый — 199 ₽/мес.</option>
-                                <option value="optimal">Оптимальный — 399 ₽/мес.</option>
-                                <option value="boost">Буст — 799 ₽/мес.</option>
-                                <option value="professional">Профессиональный — 1 199 ₽/мес.</option>
-                                <option value="premium">Премиум — 1 699 ₽/мес.</option>
-                                <option value="ultra">Ультра — 2 799 ₽/мес.</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quick-project-description" class="form-label">Для чего нужен сервер</label>
-                            <textarea class="form-control" id="quick-project-description" name="description" rows="2" placeholder="Например, для сайта или базы данных"></textarea>
-                        </div>
-                        <div id="quick-selected-plan" class="alert alert-dark border-secondary small" role="status"></div>
-                        <button type="submit" class="btn btn-light w-100">Отправить заявку</button>
-                        <div id="quick-form-message" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <footer class="site-footer py-4"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© 2026 ServerRent</span><a href="catalog.html">Все тарифы</a></div></footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <section id="optimal" class="detail-card">
+            <img src="images/server-optimal-640.webp" alt="Иллюстрация тарифа Оптимальный" srcset="images/server-optimal-320.webp 320w, images/server-optimal-640.webp 640w, images/server-optimal-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Оптимальный</h2>
+                <p class="price">399 ₽/мес.</p>
+                <p>Больше ресурсов для сайта с дополнительными страницами, файлами или базами данных.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>2 виртуальных ядра AMD Ryzen</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>4 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>30 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>5 баз MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=optimal">Оформить заявку</a>
+            </div>
+        </section>
+
+        <section id="boost" class="detail-card">
+            <img src="images/server-boost-640.webp" alt="Иллюстрация тарифа Буст" srcset="images/server-boost-320.webp 320w, images/server-boost-640.webp 640w, images/server-boost-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Буст</h2>
+                <p class="price">799 ₽/мес.</p>
+                <p>Для проектов, которым нужно больше памяти и дискового пространства.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>4 виртуальных ядра AMD Ryzen</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>8 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>60 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>10 баз MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=boost">Оформить заявку</a>
+            </div>
+        </section>
+
+
+
+        <section id="professional" class="detail-card">
+            <img src="images/server-professional-640.webp" alt="Иллюстрация тарифа Профессиональный" srcset="images/server-professional-320.webp 320w, images/server-professional-640.webp 640w, images/server-professional-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Профессиональный</h2>
+                <p class="price">1 199 ₽/мес.</p>
+                <p>Для крупных сайтов и сервисов с заметной нагрузкой.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>6 виртуальных ядер AMD Ryzen</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>12 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>100 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>15 баз MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=professional">Оформить заявку</a>
+            </div>
+        </section>
+
+        <section id="premium" class="detail-card">
+            <img src="images/server-premium-640.webp" alt="Иллюстрация тарифа Премиум" srcset="images/server-premium-320.webp 320w, images/server-premium-640.webp 640w, images/server-premium-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Премиум</h2>
+                <p class="price">1 699 ₽/мес.</p>
+                <p>Для нескольких крупных проектов с большим количеством данных.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>8 виртуальных ядер AMD Ryzen</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>16 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>160 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>20 баз MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=premium">Оформить заявку</a>
+            </div>
+        </section>
+
+        <section id="ultra" class="detail-card">
+            <img src="images/server-ultra-640.webp" alt="Иллюстрация тарифа Ультра" srcset="images/server-ultra-320.webp 320w, images/server-ultra-640.webp 640w, images/server-ultra-960.webp 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 42vw, 90vw" width="640" height="360" loading="lazy">
+            <div>
+                <h2>Ультра</h2>
+                <p class="price">2 799 ₽/мес.</p>
+                <p>Максимальный тариф для ресурсоёмких приложений и больших проектов.</p>
+                <div class="table-wrapper">
+                    <table class="product-table">
+                        <caption>Характеристики сервера</caption>
+                        <tr><th scope="row">Процессор</th><td>12 виртуальных ядер AMD Ryzen</td></tr>
+                        <tr><th scope="row">Оперативная память</th><td>32 ГБ оперативной памяти DDR4/DDR5</td></tr>
+                        <tr><th scope="row">Накопитель</th><td>250 ГБ NVMe SSD</td></tr>
+                        <tr><th scope="row">Базы данных</th><td>30 баз MySQL с phpMyAdmin</td></tr>
+                    </table>
+                </div>
+                <a class="button" href="order.html?tariff=ultra">Оформить заявку</a>
+            </div>
+        </section>
+
+        <p class="note">Сайт является учебным макетом. Указанные характеристики и цены не являются реальным коммерческим предложением.</p>
+    </main>
+
+    <footer><div class="container"><p>&copy; 2026 ServerRent. Учебный проект.</p></div></footer>
 </body>
 </html>
